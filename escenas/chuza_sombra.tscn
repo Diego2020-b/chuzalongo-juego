@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c1t7vf1xnp8x2"]
+
+[ext_resource type="Texture2D" uid="uid://hlg7tx8221sd" path="res://sprites/objetos/chuza_sombra_corriendo.png" id="1_7nu75"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibn45"]
+atlas = ExtResource("1_7nu75")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2gfj"]
+atlas = ExtResource("1_7nu75")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga7de"]
+atlas = ExtResource("1_7nu75")
+region = Rect2(64, 48, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qagly"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibn45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2gfj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ga7de")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CHUZA_SOMBRA" type="Node2D" unique_id=20277844]
+
+[node name="chuza_corriendo" type="AnimatedSprite2D" parent="." unique_id=1569989484]
+sprite_frames = SubResource("SpriteFrames_qagly")

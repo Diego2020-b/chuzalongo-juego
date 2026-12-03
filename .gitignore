@@ -1,0 +1,7 @@
+# Caché generada por Godot
+.godot/
+
+# Archivos temporales
+*~
+*.tmp
+*.bak
