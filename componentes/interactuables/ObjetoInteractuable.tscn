@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dj1cumynhl04s"]
+
+[ext_resource type="Script" uid="uid://dedupn5mfbr4k" path="res://componentes/interactuables/objeto_interactuable.gd" id="1_fw8hi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yarsb"]
+radius = 40.012497
+
+[node name="ObjetoInteractuable" type="Area2D" unique_id=977756939]
+script = ExtResource("1_fw8hi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=584961476]
+scale = Vector2(0.1, 0.1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=171383172]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_yarsb")
+
+[node name="Label" type="Label" parent="." unique_id=1924326799]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 24
