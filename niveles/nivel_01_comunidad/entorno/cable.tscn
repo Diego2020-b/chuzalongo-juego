@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bislni1qiw8gc"]
+
+[ext_resource type="Script" uid="uid://cu10fmu3pbdcu" path="res://cable.gd" id="1_jqa8l"]
+
+[node name="Cable" type="Line2D" unique_id=178728653]
+z_index = 10
+width = 1.5
+default_color = Color(0.101960786, 0.09411765, 0.09019608, 1)
+script = ExtResource("1_jqa8l")

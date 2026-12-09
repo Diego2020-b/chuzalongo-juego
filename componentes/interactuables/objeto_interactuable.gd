@@ -1,6 +1,8 @@
 @tool
 extends Area2D
 
+const TipoPanelDialogo = preload("res://componentes/dialogos/panel_dialogo.gd")
+
 @export var textura: Texture2D:
 	set(valor):
 		textura = valor
@@ -13,9 +15,10 @@ extends Area2D
 		if is_node_ready() and sprite:
 			sprite.scale = escala_sprite
 
-@export var lineas_reflexion: Array[String] = [
+@export var lineas_dialogo: Array[String] = [
 	"Hay algo raro aquí..."
 ]
+@export var panel_dialogo: TipoPanelDialogo
 @export var recolectable: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -75,22 +78,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interactuar"):
 		return
 
-	var escena_principal := get_tree().current_scene
-	if escena_principal == null or escena_principal.hablando:
+	if not is_instance_valid(panel_dialogo) or panel_dialogo.esta_activo():
 		return
 
 	get_viewport().set_input_as_handled()
 
-	# Si ya vio la reflexión y el objeto se puede recoger, esta pulsación de E lo recoge.
+	# La segunda pulsación de E recoge el objeto después de examinarlo.
 	if recolectable and esperando_decision_recoger:
 		_recoger_objeto()
 		return
 
-	# Si aún no ha visto la reflexión (o el objeto no es recolectable), muestra la reflexión.
-	escena_principal.mostrar_reflexion(lineas_reflexion)
-
-	if recolectable:
-		await escena_principal.reflexion_terminada
+	if panel_dialogo.mostrar_dialogo(lineas_dialogo) and recolectable:
+		await panel_dialogo.dialogo_terminado
 		# Solo queda listo para recoger si el jugador sigue cerca y no fue recogido.
 		if jugador_cerca and not ya_recogido:
 			esperando_decision_recoger = true

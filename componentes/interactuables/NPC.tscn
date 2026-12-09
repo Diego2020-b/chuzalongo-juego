@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://gwang0kgqtgy"]
+
+[ext_resource type="Script" uid="uid://dagtfdcgmikrl" path="res://componentes/interactuables/npc.gd" id="1_n4fil"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t8o2j"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"hablar",
+"speed": 2.5
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 2.5
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n4fil"]
+radius = 22.0
+
+[node name="NPC" type="Area2D" unique_id=1694598141]
+collision_layer = 0
+script = ExtResource("1_n4fil")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2083389983]
+sprite_frames = SubResource("SpriteFrames_t8o2j")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2107367609]
+position = Vector2(1, 16)
+shape = SubResource("CircleShape2D_n4fil")
+
+[node name="PuntoIndicador" type="Marker2D" parent="."]
+position = Vector2(1, -39)
+
+[node name="InterfazNPC" type="CanvasLayer" parent="."]
+
+[node name="Indicador" type="Label" parent="InterfazNPC" unique_id=882174628]
+visible = false
+texture_filter = 2
+offset_right = 152.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 40
+text = "[E] Hablar"
+horizontal_alignment = 1

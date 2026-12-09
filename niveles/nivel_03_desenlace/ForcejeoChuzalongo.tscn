@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://5siunilj1vx1"]
+
+[ext_resource type="Script" uid="uid://bxasfdm2xxq6v" path="res://niveles/nivel_03_desenlace/forcejeo_chuzalongo.gd" id="1_guion"]
+[ext_resource type="PackedScene" uid="uid://uvriyqch2634" path="res://niveles/nivel_03_desenlace/nivel_03_desenlace.tscn" id="2_escenario"]
+[ext_resource type="Texture2D" uid="uid://d04ss7l7kuq0y" path="res://niveles/nivel_03_desenlace/forcejeo/protagonista_en_el_suelo.png" id="3_suelo"]
+[ext_resource type="Texture2D" uid="uid://8s0qak8ey7wo" path="res://niveles/nivel_02_paramo/chuzalongo/chuza_sentado_final.png" id="4_acecho"]
+[ext_resource type="Texture2D" uid="uid://hlg7tx8221sd" path="res://niveles/nivel_02_paramo/chuzalongo/chuza_sombra_corriendo.png" id="5_huida"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_Suelo1"]
+atlas = ExtResource("3_suelo")
+region = Rect2(0, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Suelo2"]
+atlas = ExtResource("3_suelo")
+region = Rect2(32, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_protagonista"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Suelo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Suelo2")
+}],
+"loop": 1,
+"name": &"forcejeo",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"liberacion",
+"speed": 9.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Acecho1"]
+atlas = ExtResource("4_acecho")
+region = Rect2(0, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Acecho2"]
+atlas = ExtResource("4_acecho")
+region = Rect2(32, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Acecho3"]
+atlas = ExtResource("4_acecho")
+region = Rect2(64, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Huida1"]
+atlas = ExtResource("5_huida")
+region = Rect2(0, 48, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Huida2"]
+atlas = ExtResource("5_huida")
+region = Rect2(32, 48, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Huida3"]
+atlas = ExtResource("5_huida")
+region = Rect2(64, 48, 32, 48)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chuzalongo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Acecho1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Acecho2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Acecho3")
+}],
+"loop": 1,
+"name": &"acecho",
+"speed": 6.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"caida",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"forcejeo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Huida1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Huida2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Huida3")
+}],
+"loop": 1,
+"name": &"huida",
+"speed": 13.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"preparacion",
+"speed": 6.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"salto_horizontal",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qte"]
+bg_color = Color(0.091, 0.079, 0.061, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.77, 0.57, 0.3, 1)
+shadow_color = Color(0.04, 0.035, 0.023, 0.8)
+shadow_size = 5
+anti_aliasing = false
+
+[sub_resource type="SystemFont" id="SystemFont_qte"]
+font_names = PackedStringArray("Consolas", "DejaVu Sans Mono", "monospace")
+font_weight = 700
+antialiasing = 0
+subpixel_positioning = 0
+
+[node name="ForcejeoChuzalongo" type="Node2D" unique_id=192223659]
+script = ExtResource("1_guion")
+fotogramas_protagonista = SubResource("SpriteFrames_protagonista")
+fotogramas_chuzalongo = SubResource("SpriteFrames_chuzalongo")
+
+[node name="Escenario" parent="." unique_id=1263661780 instance=ExtResource("2_escenario")]
+
+[node name="Marcas" type="Node2D" parent="." unique_id=1142869594]
+
+[node name="InicioProtagonista" type="Marker2D" parent="Marcas" unique_id=498001318]
+position = Vector2(221, 224)
+
+[node name="InicioChuzalongo" type="Marker2D" parent="Marcas" unique_id=779234736]
+position = Vector2(145, 137)
+
+[node name="CentroInicial" type="Marker2D" parent="Marcas" unique_id=1108526310]
+position = Vector2(165, 170)
+
+[node name="CamaraSecuencia" type="Camera2D" parent="." unique_id=1775641325]
+position = Vector2(165, 170)
+
+[node name="PoseProtagonista" type="AnimatedSprite2D" parent="." unique_id=1608887674]
+visible = false
+z_index = 3
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_protagonista")
+animation = &"forcejeo"
+
+[node name="Chuzalongo" type="AnimatedSprite2D" parent="." unique_id=1225437533]
+z_index = 4
+texture_filter = 1
+position = Vector2(145, 137)
+sprite_frames = SubResource("SpriteFrames_chuzalongo")
+animation = &"acecho"
+
+[node name="Pantalla" type="CanvasLayer" parent="." unique_id=1352614560]
+layer = 5
+
+[node name="Impacto" type="ColorRect" parent="Pantalla" unique_id=631298553]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.66, 0.61, 0.72, 0)
+
+[node name="QTE" type="Control" parent="Pantalla" unique_id=1657489448]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Pantalla/QTE" unique_id=566783846]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -119.0
+offset_right = 135.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qte")
+
+[node name="Margen" type="MarginContainer" parent="Pantalla/QTE/Panel" unique_id=60126261]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 13
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 13
+theme_override_constants/margin_bottom = 9
+
+[node name="Contenido" type="VBoxContainer" parent="Pantalla/QTE/Panel/Margen" unique_id=1748874000]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Tecla" type="Label" parent="Pantalla/QTE/Panel/Margen/Contenido" unique_id=1648219392]
+modulate = Color(1, 0.886, 0.627, 1)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qte")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Barras" type="HBoxContainer" parent="Pantalla/QTE/Panel/Margen/Contenido" unique_id=424687960]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Progreso" type="Label" parent="Pantalla/QTE/Panel/Margen/Contenido" unique_id=1378913619]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.83, 0.72, 1)
+theme_override_fonts/font = SubResource("SystemFont_qte")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1

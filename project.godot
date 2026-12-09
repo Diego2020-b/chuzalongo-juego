@@ -10,15 +10,23 @@ config_version=5
 
 [application]
 
-config/name="NIVEL 2"
-run/main_scene="uid://ssnhi3wneqf3"
+config/name="Chuzalongo_game"
+run/main_scene="uid://q5bupiulakib"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://general/icon.svg"
+
+[autoload]
+
+EstadoJuego="*uid://c6wy67vhik5da"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+jugador=""
 
 [input]
 
@@ -36,3 +44,4 @@ interactuar={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"

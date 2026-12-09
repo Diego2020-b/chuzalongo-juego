@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dk3cjup71p2dd"]
+
+[ext_resource type="PackedScene" uid="uid://q5bupiulakib" path="res://niveles/nivel_01_comunidad/nivel_01_comunidad.tscn" id="1_5s0ss"]
+
+[node name="PruebaWeb" type="Node2D" unique_id=500212911]
+
+[node name="nivel_01_comunidad" parent="." unique_id=577453568 instance=ExtResource("1_5s0ss")]

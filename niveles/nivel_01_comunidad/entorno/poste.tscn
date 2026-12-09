@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c7n32syex40nd"]
+
+[ext_resource type="Texture2D" uid="uid://dnaxi3dg5yn4k" path="res://niveles/nivel_01_comunidad/entorno/poste_luz.png" id="1_fl05b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qagly"]
+size = Vector2(79, 30)
+
+[node name="Poste" type="StaticBody2D" unique_id=27380042]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=656682289]
+texture = ExtResource("1_fl05b")
+offset = Vector2(0, -350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988857036]
+position = Vector2(-22, 42)
+shape = SubResource("RectangleShape2D_qagly")
+
+[node name="anclaje1" type="Marker2D" parent="." unique_id=978726504]
+position = Vector2(31, -533)
+
+[node name="anclaje2" type="Marker2D" parent="." unique_id=1773982287]
+position = Vector2(-61, -720)
+
+[node name="anclaje3" type="Marker2D" parent="." unique_id=129364206]
+position = Vector2(-110, -530)

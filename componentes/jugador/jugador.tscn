@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c18w7p1kwphic" path="res://componentes/jugador/protagonista_sprite_sheet.png" id="2_jpodt"]
 [ext_resource type="Texture2D" uid="uid://wasd7v1lqlr0" path="res://componentes/jugador/protagonista_lago.png" id="2_njcx7"]
 [ext_resource type="Script" uid="uid://dmxcvuufq0ern" path="res://componentes/jugador/RotacionCamara.gd" id="2_xutah"]
+[ext_resource type="Texture2D" uid="uid://bkgnru8ipqhku" path="res://niveles/nivel_01_comunidad/entorno/NPCs y decoración/protagonista_hablando.png" id="5_iff7q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fu58w"]
 size = Vector2(17, 13)
@@ -64,13 +65,37 @@ region = Rect2(64, 96, 32, 48)
 atlas = ExtResource("2_jpodt")
 region = Rect2(96, 96, 32, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3i2lk"]
-atlas = ExtResource("2_jpodt")
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc512"]
+atlas = ExtResource("5_iff7q")
 region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdsb0"]
+atlas = ExtResource("5_iff7q")
+region = Rect2(32, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c868g"]
 atlas = ExtResource("2_jpodt")
 region = Rect2(0, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my51c"]
+atlas = ExtResource("5_iff7q")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qsrq"]
+atlas = ExtResource("5_iff7q")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyskb"]
+atlas = ExtResource("5_iff7q")
+region = Rect2(0, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w5qp"]
+atlas = ExtResource("5_iff7q")
+region = Rect2(32, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3i2lk"]
+atlas = ExtResource("2_jpodt")
+region = Rect2(0, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t7qj4"]
 atlas = ExtResource("2_jpodt")
@@ -179,6 +204,47 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_uc512")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdsb0")
+}],
+"loop": 1,
+"name": &"hablar_abajo",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c868g")
+}],
+"loop": 1,
+"name": &"hablar_arriba",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my51c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qsrq")
+}],
+"loop": 1,
+"name": &"hablar_derecha",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyskb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4w5qp")
+}],
+"loop": 1,
+"name": &"hablar_izquierda",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_3i2lk")
 }],
 "loop": 1,
@@ -250,7 +316,8 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="jugador" type="CharacterBody2D" unique_id=633289273]
+[node name="jugador" type="CharacterBody2D" unique_id=633289273 groups=["jugador"]]
+y_sort_enabled = true
 position = Vector2(0, 15)
 script = ExtResource("1_jpodt")
 
@@ -273,4 +340,4 @@ shape = SubResource("RectangleShape2D_fu58w")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=609400772]
 y_sort_enabled = true
 sprite_frames = SubResource("SpriteFrames_wua6o")
-animation = &"salida_lago"
+animation = &"hablar_izquierda"

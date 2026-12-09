@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d0krkbrhlrvfh"]
+
+[ext_resource type="Script" uid="uid://bj7bp7mrdeqxd" path="res://componentes/dialogos/panel_dialogo.gd" id="1_dialogo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogo"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.01055431, 0.014836991, 0.082681105, 0.7647059)
+
+[node name="PanelDialogo" type="PanelContainer" unique_id=1388408427]
+visible = false
+anchors_preset = -1
+anchor_top = 0.67
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
+script = ExtResource("1_dialogo")
+
+[node name="Contenido" type="VBoxContainer" parent="." unique_id=1838919018]
+layout_mode = 2
+
+[node name="Hablante" type="Label" parent="Contenido" unique_id=446047282]
+layout_mode = 2
+
+[node name="Texto" type="Label" parent="Contenido" unique_id=57033499]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Continuar" type="Button" parent="Contenido" unique_id=1535095575]
+layout_mode = 2
+text = "Continuar"
+
+[connection signal="pressed" from="Contenido/Continuar" to="." method="_al_pulsar_continuar"]

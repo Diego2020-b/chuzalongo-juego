@@ -1,12 +1,11 @@
 extends Node2D
 
-signal reflexion_terminada
-
 enum EstadoSombra { PENDIENTE, EN_CURSO, APARECIDA }
 enum EstadoRescate { PENDIENTE, CAIDA, NADANDO, SALIENDO, COMPLETADO }
 
 const PULSACIONES_POR_ETAPA := 6
 const ETAPAS_RESCATE := ["Recobra el aliento", "Nada hacia la orilla", "Último esfuerzo"]
+const TipoPanelDialogo = preload("res://componentes/dialogos/panel_dialogo.gd")
 
 var estado_sombra := EstadoSombra.PENDIENTE
 var estado_rescate := EstadoRescate.PENDIENTE
@@ -33,8 +32,7 @@ var escena_huella: PackedScene = preload("res://componentes/huellas/HuellaIndivi
 @onready var sombra: Node2D = $CHUZA_SOMBRA
 @onready var nino: Node2D = $ZonaFinal/Nino
 @onready var sprite_jugador: AnimatedSprite2D = $jugador/AnimatedSprite2D
-@onready var panel_reflexion = $Interfaz/PanelReflexion
-@onready var etiqueta_texto = $Interfaz/PanelReflexion/VBoxContainer/Texto
+@onready var panel_dialogo: TipoPanelDialogo = $Interfaz/PanelDialogo
 @onready var bloqueo_final = $ZonaFinal/Bloqueo/CollisionPolygon2D
 
 @onready var camara_jugador: Camera2D = $jugador/Camera2D
@@ -52,9 +50,7 @@ var escena_huella: PackedScene = preload("res://componentes/huellas/HuellaIndivi
 @onready var barras_rescate: HBoxContainer = $Interfaz/PanelRescateLago/Contenido/Barras
 
 
-var textos: Array[String] = []
-var indice: int = 0
-var hablando: bool = false
+var _conservar_animacion_al_iniciar_dialogo := false
 
 @export_file("*.tscn") var ruta_escena_final: String = "res://flujo/separadores/nivel_02/EscenaFinal.tscn"
 @export_range(1.0, 1000.0, 1.0, "or_greater") var velocidad_acercamiento: float = 90.0
@@ -70,7 +66,6 @@ var evento_final_activado := false
 func _ready():
 	sombra.hide()
 	nino.hide()
-	panel_reflexion.hide()
 	suelo_exterior.transform = suelo.transform
 	_ampliar_suelo_para_camara()
 	get_viewport().size_changed.connect(_ampliar_suelo_para_camara)
@@ -94,10 +89,8 @@ func _ready():
 		)
 	)
 
-	# Conectamos el botón directamente a la función que avanza la secuencia.
-	$Interfaz/PanelReflexion/VBoxContainer/Continuar.pressed.connect(
-		_on_continuar_pressed
-	)
+	panel_dialogo.dialogo_iniciado.connect(_al_iniciar_dialogo)
+	panel_dialogo.dialogo_terminado.connect(_al_terminar_dialogo)
 	area_lago.body_entered.connect(_al_entrar_lago)
 	area_escondite.body_entered.connect(_al_llegar_escondite)
 
@@ -176,7 +169,7 @@ func _al_entrar_zona(cuerpo, punto_aparicion, punto_destino):
 
 	generar_huellas(inicio, destino)
 
-	mostrar_reflexion([
+	panel_dialogo.mostrar_dialogo([
 		"¿Qué fue eso...?",
 		"¿Huellas?",
 		"Vi algo que se movió hacia la izquierda",
@@ -184,7 +177,7 @@ func _al_entrar_zona(cuerpo, punto_aparicion, punto_destino):
 	])
 
 	# Esperamos a que el jugador termine todos los cuadros de texto.
-	await reflexion_terminada
+	await panel_dialogo.dialogo_terminado
 
 	# Ahora sí desbloqueamos el acceso y mostramos al niño.
 	bloqueo_final.set_deferred("disabled", true)
@@ -199,7 +192,7 @@ func _al_entrar_zona(cuerpo, punto_aparicion, punto_destino):
 func _al_entrar_lago(cuerpo: Node2D) -> void:
 	if cuerpo != jugador or estado_rescate != EstadoRescate.PENDIENTE:
 		return
-	if estado_sombra != EstadoSombra.APARECIDA or sombra.visible or hablando:
+	if estado_sombra != EstadoSombra.APARECIDA or sombra.visible or panel_dialogo.esta_activo():
 		return
 
 	estado_rescate = EstadoRescate.CAIDA
@@ -306,11 +299,11 @@ func _finalizar_rescate_lago() -> void:
 	var rotacion_original := sprite_jugador.rotation
 	_reproducir_agotamiento()
 	await get_tree().create_timer(0.45).timeout
-	mostrar_reflexion([
+	_mostrar_dialogo_con_animacion([
 		"El agua estaba helada. Por un instante pensé que no volvería a tocar tierra.",
 		"Ya estoy en la orilla. Tengo que recuperar el aliento antes de seguir."
-	], true)
-	await reflexion_terminada
+	])
+	await panel_dialogo.dialogo_terminado
 
 	sprite_jugador.stop()
 	sprite_jugador.rotation = rotacion_original
@@ -343,36 +336,22 @@ func _detener_jugador() -> void:
 	jugador.set_physics_process(false)
 
 
-func mostrar_reflexion(nuevos_textos: Array[String], conservar_animacion: bool = false) -> void:
-	if hablando or nuevos_textos.is_empty():
-		return
+func _mostrar_dialogo_con_animacion(lineas: Array[String]) -> void:
+	_conservar_animacion_al_iniciar_dialogo = true
+	panel_dialogo.mostrar_dialogo(lineas)
+	_conservar_animacion_al_iniciar_dialogo = false
 
-	hablando = true
-	textos = nuevos_textos
-	indice = 0
 
+func _al_iniciar_dialogo() -> void:
 	_detener_jugador()
-	if not conservar_animacion:
+	if not _conservar_animacion_al_iniciar_dialogo:
 		sprite_jugador.stop()
 		sprite_jugador.frame = 0
 
-	etiqueta_texto.text = textos[0]
-	panel_reflexion.show()
 
-
-func _on_continuar_pressed() -> void:
-	if not hablando:
-		return
-
-	indice += 1
-	if indice < textos.size():
-		etiqueta_texto.text = textos[indice]
-	else:
-		panel_reflexion.hide()
-		hablando = false
-		if not evento_final_activado:
-			jugador.set_physics_process(true)
-		reflexion_terminada.emit()
+func _al_terminar_dialogo() -> void:
+	if not evento_final_activado:
+		jugador.set_physics_process(true)
 
 
 func generar_huellas(inicio: Vector2, destino: Vector2):
@@ -430,8 +409,8 @@ func _al_llegar_escondite(cuerpo: Node) -> void:
 	area_escondite.set_deferred("monitoring", false)
 	_detener_jugador()
 	aviso_huellas.hide()
-	if hablando:
-		await reflexion_terminada
+	if panel_dialogo.esta_activo():
+		await panel_dialogo.dialogo_terminado
 
 	anim_nino.play(&"respiracion_forzada")
 	var objetivo := punto_frente_nino.global_position
@@ -449,13 +428,13 @@ func _al_llegar_escondite(cuerpo: Node) -> void:
 	camara_encuentro.global_position = objetivo + hacia_nino * 0.5 + Vector2(0.0, 40.0)
 	camara_encuentro.enabled = true
 	camara_encuentro.make_current()
-	mostrar_reflexion([
+	_mostrar_dialogo_con_animacion([
 		"...",
 		"Ese poncho...",
 		"Es el de mi hermano.",
 		"¿Qué está pasando aquí...?"
-	], true)
-	await reflexion_terminada
+	])
+	await panel_dialogo.dialogo_terminado
 
 	await get_tree().create_timer(0.6).timeout
 	get_tree().change_scene_to_file(ruta_escena_final)

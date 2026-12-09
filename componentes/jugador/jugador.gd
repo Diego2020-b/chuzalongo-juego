@@ -6,6 +6,9 @@ extends CharacterBody2D
 
 var direccion_actual: String = "abajo"
 
+func _ready() -> void:
+	add_to_group("jugador")
+	
 func _physics_process(_delta: float) -> void:
 	var dir := Input.get_vector(
 		"ui_left",
