@@ -307,8 +307,23 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Tecla" type="Label" parent="Pantalla/QTE/Panel/Margen/Contenido" unique_id=1648219392]
+[node name="Tecla" type="HBoxContainer" parent="Pantalla/QTE/Panel/Margen/Contenido" unique_id=1648219392]
 modulate = Color(1, 0.886, 0.627, 1)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icono" type="TextureRect" parent="Pantalla/QTE/Panel/Margen/Contenido/Tecla"]
+texture_filter = 1
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Direccion" type="Label" parent="Pantalla/QTE/Panel/Margen/Contenido/Tecla"]
 layout_mode = 2
 theme_override_fonts/font = SubResource("SystemFont_qte")
 theme_override_font_sizes/font_size = 30

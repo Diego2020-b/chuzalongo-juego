@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://dbbtqephx0atr" path="res://niveles/nivel_01_comunidad/entorno/NPCs y decoración/pastor.png" id="22_rhuo6"]
 [ext_resource type="Texture2D" uid="uid://dhn7ecbckuc4i" path="res://niveles/nivel_01_comunidad/entorno/NPCs y decoración/tendero.png" id="23_ckb03"]
 [ext_resource type="PackedScene" uid="uid://birhhgnadevy8" path="res://niveles/nivel_01_comunidad/SalidaComunidad.tscn" id="24_salida"]
+[ext_resource type="Texture2D" uid="uid://bn6gbxxq57gh" path="res://general/flecha_derecha.png" id="27_flecha"]
 [ext_resource type="AudioStream" uid="uid://xth1kpqipgew" path="res://niveles/nivel_01_comunidad/Path_Through_the_High_Valley.ogg" id="26_o5fti"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lh1t4"]
@@ -643,7 +644,7 @@ position = Vector2(1240, 694)
 [node name="Interfaz" type="CanvasLayer" parent="." unique_id=1759147791]
 layer = 2
 
-[node name="Objetivo" type="Label" parent="Interfaz" unique_id=1481084497]
+[node name="Objetivo" type="HBoxContainer" parent="Interfaz"]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -651,10 +652,28 @@ offset_left = -180.0
 offset_top = 16.0
 offset_right = 180.0
 grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Texto" type="Label" parent="Interfaz/Objetivo" unique_id=1481084497]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.91, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.09, 0.065, 0.05, 1)
 theme_override_constants/outline_size = 7
 horizontal_alignment = 1
+
+[node name="Flecha" type="TextureRect" parent="Interfaz/Objetivo"]
+visible = false
+modulate = Color(0.98, 0.91, 0.72, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("27_flecha")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PanelDialogo" parent="Interfaz" unique_id=1388408427 instance=ExtResource("19_t8o2j")]
 

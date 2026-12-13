@@ -7,7 +7,8 @@ const DURACION_CAMINATA_SALIDA := 3.0
 @onready var jugador: CharacterBody2D = $jugador
 @onready var sprite_jugador: AnimatedSprite2D = $jugador/AnimatedSprite2D
 @onready var salida: Area2D = $SalidaComunidad
-@onready var objetivo: Label = $Interfaz/Objetivo
+@onready var objetivo: Label = $Interfaz/Objetivo/Texto
+@onready var flecha_objetivo: TextureRect = $Interfaz/Objetivo/Flecha
 
 var npc_hablando: NPC = null
 var vecinos: Array[NPC] = []
@@ -96,8 +97,9 @@ func _actualizar_salida() -> void:
 	salida_habilitada = conversaciones == vecinos.size()
 	salida.set_deferred("monitoring", salida_habilitada)
 	$SalidaComunidad/Rotulo.visible = salida_habilitada
-	objetivo.text = "Ve hacia el páramo →" if salida_habilitada else \
+	objetivo.text = "Ve hacia el páramo" if salida_habilitada else \
 		"Habla con los vecinos (%d/%d)" % [conversaciones, vecinos.size()]
+	flecha_objetivo.visible = salida_habilitada
 
 
 func _al_llegar_salida(cuerpo: Node2D) -> void:

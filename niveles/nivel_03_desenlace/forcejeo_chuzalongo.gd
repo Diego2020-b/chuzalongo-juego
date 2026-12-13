@@ -9,7 +9,12 @@ const SECUENCIA_BASE: Array[Key] = [
 	KEY_RIGHT, KEY_UP, KEY_LEFT, KEY_DOWN,
 ]
 const MAX_ERRORES := 3
-const FLECHAS := {KEY_UP: "↑", KEY_RIGHT: "→", KEY_LEFT: "←", KEY_DOWN: "↓"}
+const ICONOS_FLECHA := {
+	KEY_UP: preload("res://niveles/nivel_03_desenlace/forcejeo/flecha_arriba.png"),
+	KEY_RIGHT: preload("res://general/flecha_derecha.png"),
+	KEY_LEFT: preload("res://niveles/nivel_03_desenlace/forcejeo/flecha_izquierda.png"),
+	KEY_DOWN: preload("res://niveles/nivel_03_desenlace/forcejeo/flecha_abajo.png"),
+}
 const DIRECCIONES := {KEY_UP: "ARRIBA", KEY_RIGHT: "DERECHA", KEY_LEFT: "IZQUIERDA", KEY_DOWN: "ABAJO"}
 const RITMO_FORCEJEO := [0, 1, 0, 2]
 const COLOR_TECLA := Color("ffe2a0")
@@ -25,8 +30,8 @@ const SOMBRA_CUEVA := Color(0.51, 0.56, 0.73)
 @export var fotogramas_chuzalongo: SpriteFrames
 @export_group("Diálogo tras el primer forcejeo")
 @export var dialogo_en_el_suelo: Array[String] = [
-	"¿Qué fue eso? Apenas puedo respirar…",
-	"Tengo que levantarme y seguir buscando a Adrián. Si esa cosa vuelve, será mejor que no me oiga.",
+	"¡¿Qué fue eso?!",
+	"Debo salir de aquí antes de que esa cosa vuelva",
 ]
 
 @onready var jugador: CharacterBody2D = $Escenario/jugador
@@ -51,7 +56,9 @@ const SOMBRA_CUEVA := Color(0.51, 0.56, 0.73)
 @onready var sonido_fallo: AudioStreamPlayer = $Sonidos/FalloQTE
 @onready var flash: ColorRect = $Pantalla/Impacto
 @onready var interfaz: Control = $Pantalla/QTE
-@onready var tecla: Label = $Pantalla/QTE/Panel/Margen/Contenido/Tecla
+@onready var tecla: HBoxContainer = $Pantalla/QTE/Panel/Margen/Contenido/Tecla
+@onready var flecha_qte: TextureRect = $Pantalla/QTE/Panel/Margen/Contenido/Tecla/Icono
+@onready var direccion_qte: Label = $Pantalla/QTE/Panel/Margen/Contenido/Tecla/Direccion
 @onready var progreso: Label = $Pantalla/QTE/Panel/Margen/Contenido/Progreso
 @onready var barras: HBoxContainer = $Pantalla/QTE/Panel/Margen/Contenido/Barras
 @onready var pantalla_derrota: ColorRect = $InterfazDerrota/Oscurecer
@@ -252,7 +259,7 @@ func _input(evento: InputEvent) -> void:
 		return
 	var pulsacion := evento as InputEventKey
 	var flecha := pulsacion.keycode if pulsacion.keycode != KEY_NONE else pulsacion.physical_keycode
-	if not FLECHAS.has(flecha):
+	if not DIRECCIONES.has(flecha):
 		return
 	get_viewport().set_input_as_handled()
 	if not pulsacion.pressed or pulsacion.echo:
@@ -278,7 +285,8 @@ func _input(evento: InputEvent) -> void:
 
 func _actualizar_qte() -> void:
 	var siguiente := secuencia[paso]
-	tecla.text = "%s  %s" % [FLECHAS[siguiente], DIRECCIONES[siguiente]]
+	flecha_qte.texture = ICONOS_FLECHA[siguiente]
+	direccion_qte.text = DIRECCIONES[siguiente]
 	progreso.text = "%d/%d  |  Fallos %d/%d" % [paso, secuencia.size(), errores, MAX_ERRORES]
 	for i in barras.get_child_count():
 		var segmento := barras.get_child(i) as ColorRect
