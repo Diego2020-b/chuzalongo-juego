@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2v61ldvbrvks"
-path="res://.godot/imported/prueba_web.icon.png-7851388d46db392a7511ca52616185de.ctex"
+uid="uid://ca0k50adtj3er"
+path="res://.godot/imported/MenuPrincipalFondo.png-64160d0609867d3c147cb92d6df2479c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/prueba_web.icon.png"
-dest_files=["res://.godot/imported/prueba_web.icon.png-7851388d46db392a7511ca52616185de.ctex"]
+source_file="res://flujo/menu_principal/MenuPrincipalFondo.png"
+dest_files=["res://.godot/imported/MenuPrincipalFondo.png-64160d0609867d3c147cb92d6df2479c.ctex"]
 
 [params]
 

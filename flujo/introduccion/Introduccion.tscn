@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b32qr63a7gggi"]
+
+[ext_resource type="PackedScene" uid="uid://cgoh8e03l2n7y" path="res://flujo/EscenaNarrativa.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://ske7kkqolnkr" path="res://flujo/pagina_narrativa.gd" id="2_pagina"]
+[ext_resource type="Texture2D" uid="uid://cjcidwuf0chfe" path="res://flujo/introduccion/intro1.jpeg" id="3_ylt3b"]
+[ext_resource type="Texture2D" uid="uid://naaaf7jh0jrd" path="res://flujo/introduccion/intro 2.jpeg" id="4_72qdu"]
+[ext_resource type="Texture2D" uid="uid://dm0miwuc1rl68" path="res://flujo/introduccion/intro3.jpeg" id="5_72qdu"]
+[ext_resource type="AudioStream" uid="uid://646vlyc6wjqf" path="res://flujo/introduccion/musica_nivel_1.ogg" id="6_1su63"]
+
+[sub_resource type="Resource" id="Resource_pagina_1"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("3_ylt3b")
+hablante = "Antonio"
+texto = "La noche anterior, mi hermano, Adrián, llegó a casa más tarde de lo normal. Había pasado todo el día fuera y apenas hablamos antes de ir a dormir."
+
+[sub_resource type="Resource" id="Resource_pagina_2"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("4_72qdu")
+hablante = "Antonio"
+texto = "Eran las 7 de la mañana cuando mi mamá me despertó. Me preguntó si había visto a mi hermano salir, pues no estaba en su cuarto. Mi mamá estaba preocupada y me pidió salir a buscarlo."
+
+[sub_resource type="Resource" id="Resource_1su63"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("5_72qdu")
+hablante = "Antonio"
+texto = "Comenzaré preguntando a los vecinos, de seguro lo vieron. Solo espero que no le haya pasado nada malo."
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[node name="Introduccion" unique_id=1807374554 instance=ExtResource("1_base")]
+paginas = Array[ExtResource("2_pagina")]([SubResource("Resource_pagina_1"), SubResource("Resource_pagina_2"), SubResource("Resource_1su63")])
+escena_siguiente = "res://flujo/separadores/nivel_01/SeparadorNivel1.tscn"
+texto_boton_final = "Ir al nivel 1"
+
+[node name="EfectosImagen#Imagen1" type="AudioStreamPlayer" parent="." index="0" unique_id=2145897473]
+
+[node name="EfectosImagen#Imagen2" type="AudioStreamPlayer" parent="." index="1" unique_id=225955031]
+
+[node name="EfectosImagen#Imagen3" type="AudioStreamPlayer" parent="." index="2" unique_id=1801507364]
+
+[node name="MusicaFondo" parent="." index="5"]
+stream = ExtResource("6_1su63")
+
+[node name="EfectoImagen" type="AudioStreamPlayer" parent="." index="6" unique_id=1671018909]

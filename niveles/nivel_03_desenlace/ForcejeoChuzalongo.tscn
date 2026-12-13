@@ -3,8 +3,18 @@
 [ext_resource type="Script" uid="uid://bxasfdm2xxq6v" path="res://niveles/nivel_03_desenlace/forcejeo_chuzalongo.gd" id="1_guion"]
 [ext_resource type="PackedScene" uid="uid://uvriyqch2634" path="res://niveles/nivel_03_desenlace/nivel_03_desenlace.tscn" id="2_escenario"]
 [ext_resource type="Texture2D" uid="uid://d04ss7l7kuq0y" path="res://niveles/nivel_03_desenlace/forcejeo/protagonista_en_el_suelo.png" id="3_suelo"]
+[ext_resource type="Texture2D" uid="uid://db5t4f6uwfsvj" path="res://niveles/nivel_03_desenlace/forcejeo/chuzalongo_ataque.png" id="4_4quie"]
 [ext_resource type="Texture2D" uid="uid://8s0qak8ey7wo" path="res://niveles/nivel_02_paramo/chuzalongo/chuza_sentado_final.png" id="4_acecho"]
 [ext_resource type="Texture2D" uid="uid://hlg7tx8221sd" path="res://niveles/nivel_02_paramo/chuzalongo/chuza_sombra_corriendo.png" id="5_huida"]
+[ext_resource type="AudioStream" uid="uid://b8iuyde4sdygk" path="res://niveles/nivel_03_desenlace/forcejeo/acecho.wav" id="6_sonido_acecho"]
+[ext_resource type="AudioStream" uid="uid://b6oao3v8fr3is" path="res://niveles/nivel_03_desenlace/forcejeo/agarre.wav" id="7_sonido_agarre"]
+[ext_resource type="AudioStream" uid="uid://caun3tpqaarqs" path="res://niveles/nivel_03_desenlace/forcejeo/caida.wav" id="8_sonido_caida"]
+[ext_resource type="AudioStream" uid="uid://bsv4gi8ye81g1" path="res://niveles/nivel_03_desenlace/sonido/paso_1.wav" id="10_ps7tt"]
+[ext_resource type="AudioStream" uid="uid://bbuv26pukcyri" path="res://niveles/nivel_03_desenlace/forcejeo/tension_qte.wav" id="10_sonido_tension"]
+[ext_resource type="AudioStream" uid="uid://c6b70pn68bnrb" path="res://niveles/nivel_03_desenlace/forcejeo/acierto_qte.wav" id="11_sonido_acierto"]
+[ext_resource type="AudioStream" uid="uid://1gd8stv30iin" path="res://niveles/nivel_03_desenlace/forcejeo/fallo_qte.wav" id="12_sonido_fallo"]
+[ext_resource type="PackedScene" path="res://componentes/dialogos/panel_dialogo.tscn" id="13_dialogo"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_Suelo1"]
 atlas = ExtResource("3_suelo")
 region = Rect2(0, 0, 32, 48)
@@ -34,6 +44,20 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_en_el_suelo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Suelo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_Suelo2")
+}],
+"loop": 1,
+"name": &"en_el_suelo",
+"speed": 2.0
+}]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_Acecho1"]
 atlas = ExtResource("4_acecho")
 region = Rect2(0, 0, 32, 48)
@@ -49,6 +73,18 @@ atlas = ExtResource("4_acecho")
 region = Rect2(64, 0, 32, 48)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iowr"]
+atlas = ExtResource("4_4quie")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnvnp"]
+atlas = ExtResource("4_4quie")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d82yj"]
+atlas = ExtResource("4_4quie")
+region = Rect2(64, 48, 32, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_Huida1"]
 atlas = ExtResource("5_huida")
 region = Rect2(0, 48, 32, 48)
@@ -63,6 +99,10 @@ filter_clip = true
 atlas = ExtResource("5_huida")
 region = Rect2(64, 48, 32, 48)
 filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnlri"]
+atlas = ExtResource("4_4quie")
+region = Rect2(0, 48, 32, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_chuzalongo"]
 animations = [{
@@ -85,7 +125,16 @@ animations = [{
 "name": &"caida",
 "speed": 8.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0iowr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnvnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d82yj")
+}],
 "loop": 1,
 "name": &"forcejeo",
 "speed": 8.0
@@ -109,7 +158,10 @@ animations = [{
 "name": &"preparacion",
 "speed": 6.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnlri")
+}],
 "loop": 0,
 "name": &"salto_horizontal",
 "speed": 10.0
@@ -151,7 +203,7 @@ position = Vector2(145, 137)
 position = Vector2(165, 170)
 
 [node name="CamaraSecuencia" type="Camera2D" parent="." unique_id=1775641325]
-position = Vector2(165, 170)
+position = Vector2(166, 171)
 
 [node name="PoseProtagonista" type="AnimatedSprite2D" parent="." unique_id=1608887674]
 visible = false
@@ -160,12 +212,49 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_protagonista")
 animation = &"forcejeo"
 
+[node name="ProtagonistaEnElSuelo" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 3
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_en_el_suelo")
+animation = &"en_el_suelo"
+
 [node name="Chuzalongo" type="AnimatedSprite2D" parent="." unique_id=1225437533]
 z_index = 4
 texture_filter = 1
 position = Vector2(145, 137)
 sprite_frames = SubResource("SpriteFrames_chuzalongo")
-animation = &"acecho"
+animation = &"huida"
+
+[node name="Sonidos" type="Node" parent="." unique_id=379505066]
+
+[node name="Acecho" type="AudioStreamPlayer" parent="Sonidos" unique_id=297633345]
+stream = ExtResource("6_sonido_acecho")
+volume_db = -15.0
+
+[node name="Agarre" type="AudioStreamPlayer" parent="Sonidos" unique_id=1729655341]
+stream = ExtResource("7_sonido_agarre")
+volume_db = -9.0
+
+[node name="Caida" type="AudioStreamPlayer" parent="Sonidos" unique_id=2129181208]
+stream = ExtResource("8_sonido_caida")
+volume_db = -10.0
+
+[node name="Huida" type="AudioStreamPlayer" parent="Sonidos" unique_id=606243492]
+stream = ExtResource("10_ps7tt")
+volume_db = -13.0
+
+[node name="TensionQTE" type="AudioStreamPlayer" parent="Sonidos" unique_id=1676864603]
+stream = ExtResource("10_sonido_tension")
+volume_db = -17.0
+
+[node name="AciertoQTE" type="AudioStreamPlayer" parent="Sonidos" unique_id=1555903407]
+stream = ExtResource("11_sonido_acierto")
+volume_db = -13.0
+
+[node name="FalloQTE" type="AudioStreamPlayer" parent="Sonidos" unique_id=1875681447]
+stream = ExtResource("12_sonido_fallo")
+volume_db = -11.0
 
 [node name="Pantalla" type="CanvasLayer" parent="." unique_id=1352614560]
 layer = 5
@@ -236,3 +325,57 @@ theme_override_colors/font_color = Color(0.87, 0.83, 0.72, 1)
 theme_override_fonts/font = SubResource("SystemFont_qte")
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
+
+[node name="PanelDialogo" parent="Pantalla" instance=ExtResource("13_dialogo")]
+
+[node name="InterfazDerrota" type="CanvasLayer" parent="." unique_id=748232406]
+layer = 7
+
+[node name="Oscurecer" type="ColorRect" parent="InterfazDerrota" unique_id=1371168722]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.012, 0.018, 0.88)
+
+[node name="Centro" type="CenterContainer" parent="InterfazDerrota/Oscurecer" unique_id=2120039553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="InterfazDerrota/Oscurecer/Centro" unique_id=1124255551]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qte")
+
+[node name="Margen" type="MarginContainer" parent="InterfazDerrota/Oscurecer/Centro/Panel" unique_id=98957491]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Contenido" type="VBoxContainer" parent="InterfazDerrota/Oscurecer/Centro/Panel/Margen" unique_id=832203007]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mensaje" type="Label" parent="InterfazDerrota/Oscurecer/Centro/Panel/Margen/Contenido" unique_id=1407798576]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.886, 0.627, 1)
+theme_override_fonts/font = SubResource("SystemFont_qte")
+theme_override_font_sizes/font_size = 25
+text = "Has perdido"
+horizontal_alignment = 1
+
+[node name="Reintentar" type="Button" parent="InterfazDerrota/Oscurecer/Centro/Panel/Margen/Contenido" unique_id=1120255531]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_qte")
+theme_override_font_sizes/font_size = 18
+text = "Reintentar"

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://xdfr5p883ehg"]
+
+[ext_resource type="PackedScene" path="res://flujo/separadores/Separador.tscn" id="1_base"]
+
+[node name="SeparadorNivel3" unique_id=646828483 instance=ExtResource("1_base")]
+numero = 3
+subtitulo = "El Chuzalongo"
+escena_siguiente = "res://niveles/nivel_03_desenlace/CinematicaChuzalongo.tscn"
+
+[node name="Titulo" parent="Centro/Contenido" index="0"]
+text = "Capítulo III"
+
+[node name="Subtitulo" parent="Centro/Contenido" index="2"]
+text = "El Chuzalongo"

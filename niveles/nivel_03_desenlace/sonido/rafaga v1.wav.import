@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cf2rdrbwg6asy"
+path="res://.godot/imported/rafaga v1.wav-2ce04bde32f882a5bd36ac7fe9b9b7e3.sample"
+
+[deps]
+
+source_file="res://niveles/nivel_03_desenlace/sonido/rafaga v1.wav"
+dest_files=["res://.godot/imported/rafaga v1.wav-2ce04bde32f882a5bd36ac7fe9b9b7e3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

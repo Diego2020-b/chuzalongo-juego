@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://o3gwu3jy7m62"
+path="res://.godot/imported/embestida v2.wav-b9819f41eac8f8f5a01f61644b44c6ab.sample"
+
+[deps]
+
+source_file="res://niveles/nivel_03_desenlace/sonido/embestida v2.wav"
+dest_files=["res://.godot/imported/embestida v2.wav-b9819f41eac8f8f5a01f61644b44c6ab.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

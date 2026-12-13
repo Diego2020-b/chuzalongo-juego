@@ -1,13 +1,14 @@
-﻿extends Node2D
+extends Node2D
 
 signal finalizada
 
-enum Fase { PREPARACION, ATAQUE, FORCEJEO, LIBERACION, HUIDA, RECUPERACION, TERMINADA }
+enum Fase { PREPARACION, ATAQUE, FORCEJEO, LIBERACION, HUIDA, RECUPERACION, DIALOGO, TERMINADA, DERROTA }
 
-const SECUENCIA: Array[Key] = [
+const SECUENCIA_BASE: Array[Key] = [
 	KEY_UP, KEY_RIGHT, KEY_LEFT, KEY_UP, KEY_DOWN, KEY_RIGHT,
-	KEY_RIGHT, KEY_UP, KEY_LEFT, KEY_DOWN, KEY_UP, KEY_RIGHT,
+	KEY_RIGHT, KEY_UP, KEY_LEFT, KEY_DOWN,
 ]
+const MAX_ERRORES := 3
 const FLECHAS := {KEY_UP: "↑", KEY_RIGHT: "→", KEY_LEFT: "←", KEY_DOWN: "↓"}
 const DIRECCIONES := {KEY_UP: "ARRIBA", KEY_RIGHT: "DERECHA", KEY_LEFT: "IZQUIERDA", KEY_DOWN: "ABAJO"}
 const RITMO_FORCEJEO := [0, 1, 0, 2]
@@ -22,28 +23,49 @@ const SOMBRA_CUEVA := Color(0.51, 0.56, 0.73)
 @export_group("Fotogramas del Chuzalongo")
 ## preparacion (1), salto_horizontal (1), forcejeo (3) y caida (2). Dibujar el ataque hacia la derecha; se refleja al atacar hacia la izquierda. huida (3), de espaldas.
 @export var fotogramas_chuzalongo: SpriteFrames
+@export_group("Diálogo tras el primer forcejeo")
+@export var dialogo_en_el_suelo: Array[String] = [
+	"¿Qué fue eso? Apenas puedo respirar…",
+	"Tengo que levantarme y seguir buscando a Adrián. Si esa cosa vuelve, será mejor que no me oiga.",
+]
 
 @onready var jugador: CharacterBody2D = $Escenario/jugador
+@onready var escenario = $Escenario
 @onready var sprite_jugador: AnimatedSprite2D = $Escenario/jugador/AnimatedSprite2D
 @onready var camara_jugador: Camera2D = $Escenario/jugador/Camera2D
 @onready var pose_jugador: AnimatedSprite2D = $PoseProtagonista
+@onready var protagonista_en_el_suelo: AnimatedSprite2D = $ProtagonistaEnElSuelo
+@onready var panel_dialogo: PanelDialogo = $Pantalla/PanelDialogo
 @onready var chuzalongo: AnimatedSprite2D = $Chuzalongo
 @onready var camara: Camera2D = $CamaraSecuencia
 @onready var inicio_protagonista: Marker2D = $Marcas/InicioProtagonista
 @onready var inicio_chuzalongo: Marker2D = $Marcas/InicioChuzalongo
 @onready var centro_inicial: Marker2D = $Marcas/CentroInicial
 @onready var niebla: ColorRect = $Escenario/Ambiente/Niebla
+@onready var sonido_acecho: AudioStreamPlayer = $Sonidos/Acecho
+@onready var sonido_agarre: AudioStreamPlayer = $Sonidos/Agarre
+@onready var sonido_caida: AudioStreamPlayer = $Sonidos/Caida
+@onready var sonido_huida: AudioStreamPlayer = $Sonidos/Huida
+@onready var sonido_tension: AudioStreamPlayer = $Sonidos/TensionQTE
+@onready var sonido_acierto: AudioStreamPlayer = $Sonidos/AciertoQTE
+@onready var sonido_fallo: AudioStreamPlayer = $Sonidos/FalloQTE
 @onready var flash: ColorRect = $Pantalla/Impacto
 @onready var interfaz: Control = $Pantalla/QTE
 @onready var tecla: Label = $Pantalla/QTE/Panel/Margen/Contenido/Tecla
 @onready var progreso: Label = $Pantalla/QTE/Panel/Margen/Contenido/Progreso
 @onready var barras: HBoxContainer = $Pantalla/QTE/Panel/Margen/Contenido/Barras
+@onready var pantalla_derrota: ColorRect = $InterfazDerrota/Oscurecer
+@onready var boton_reintentar: Button = $InterfazDerrota/Oscurecer/Centro/Panel/Margen/Contenido/Reintentar
 
 var fase := Fase.PREPARACION
+var secuencia: Array[Key] = []
 var paso := 0
+var errores := 0
 var zoom_inicial: Vector2
 var centro_cercano: Vector2
 var posicion_agarre: Vector2
+var posicion_inicial_ataque: Vector2
+var centro_ataque: Vector2
 var direccion_ataque: float
 var tiempo_forcejeo := 0.0
 var impulso := 0.0
@@ -56,32 +78,79 @@ var pose_forcejeo_protagonista := false
 
 func _ready() -> void:
 	niebla.hide()
-	(niebla.material as ShaderMaterial).set_shader_parameter(&"avance", 0.0)
 	jugador.global_position = inicio_protagonista.global_position
-	jugador.velocity = Vector2.ZERO
-	jugador.set_physics_process(false)
 	pose_jugador.sprite_frames = fotogramas_protagonista
 	chuzalongo.sprite_frames = fotogramas_chuzalongo
-	chuzalongo.global_position = inicio_chuzalongo.global_position
-	direccion_ataque = signf(jugador.global_position.x - chuzalongo.global_position.x)
-	sprite_jugador.play(&"idle_izquierda" if direccion_ataque > 0.0 else &"idle_derecha")
-	pose_jugador.flip_h = direccion_ataque > 0.0
-	chuzalongo.flip_h = direccion_ataque < 0.0
-	chuzalongo.self_modulate = SOMBRA_CUEVA
 	zoom_inicial = camara_jugador.zoom
-	camara.zoom = zoom_inicial
-	camara.global_position = centro_inicial.global_position
-	camara.make_current()
-	for _paso in SECUENCIA:
+	escenario.ataque_solicitado.connect(_repetir_ataque)
+	escenario.supervivencia_completada.connect(_ir_escena_final, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	finalizada.connect(escenario.reanudar_supervivencia)
+	boton_reintentar.pressed.connect(_reintentar)
+	for _paso in SECUENCIA_BASE:
 		var segmento := ColorRect.new()
 		segmento.custom_minimum_size = Vector2(0, 5)
 		segmento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		segmento.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		barras.add_child(segmento)
+	_iniciar_ataque(inicio_chuzalongo.global_position, centro_inicial.global_position)
+
+
+func _ir_escena_final() -> void:
+	TransicionEscenas.cambiar("res://flujo/escena_final/EscenaFinal.tscn")
+
+
+func _repetir_ataque() -> void:
+	if fase != Fase.TERMINADA:
+		return
+	var centro := camara_jugador.get_screen_center_position()
+	var semivista := get_viewport_rect().size / (2.0 * zoom_inicial)
+	var encuadre := Rect2(centro - semivista, semivista * 2.0).grow(-20.0)
+	for distancia in [75.0, 45.0, 22.0]:
+		for lado in [Vector2(-1, -0.45), Vector2(1, -0.45), Vector2(1, 0.4), Vector2(-1, 0.4)]:
+			var avance: Vector2 = lado.normalized() * distancia
+			var candidato := jugador.global_position + avance
+			if encuadre.has_point(candidato) and not jugador.test_move(jugador.global_transform, avance):
+				_iniciar_ataque(candidato, centro)
+				return
+	var hacia_centro := -1.0 if jugador.global_position.x > centro.x else 1.0
+	_iniciar_ataque(jugador.global_position + Vector2(hacia_centro * 14.0, 0.0), centro)
+
+
+func _iniciar_ataque(origen: Vector2, encuadre: Vector2) -> void:
+	var nueva_secuencia := SECUENCIA_BASE.duplicate()
+	nueva_secuencia.shuffle()
+	while nueva_secuencia == secuencia:
+		nueva_secuencia.shuffle()
+	secuencia = nueva_secuencia
+	paso = 0
+	tiempo_forcejeo = 0.0
+	impulso = 0.0
+	sacudida = 0.0
+	if feedback and feedback.is_running():
+		feedback.kill()
+	tecla.scale = Vector2.ONE
+	tecla.modulate = COLOR_TECLA
+	escenario.iniciar_ataque()
+	posicion_inicial_ataque = origen
+	centro_ataque = encuadre
+	chuzalongo.global_position = origen
+	chuzalongo.scale = Vector2.ONE
+	chuzalongo.rotation = 0.0
+	direccion_ataque = signf(jugador.global_position.x - origen.x)
+	sprite_jugador.play(&"idle_izquierda" if direccion_ataque > 0.0 else &"idle_derecha")
+	pose_jugador.flip_h = direccion_ataque > 0.0
+	chuzalongo.flip_h = direccion_ataque < 0.0
+	chuzalongo.self_modulate = SOMBRA_CUEVA
+	chuzalongo.show()
+	camara.zoom = zoom_inicial
+	camara.global_position = centro_ataque
+	camara.make_current()
 	_cambiar_fase(Fase.PREPARACION)
 
 
 func _cambiar_fase(nueva_fase: Fase) -> void:
+	if fase == Fase.FORCEJEO:
+		sonido_tension.stop()
 	fase = nueva_fase
 	match fase:
 		Fase.PREPARACION: _preparar_ataque()
@@ -90,7 +159,9 @@ func _cambiar_fase(nueva_fase: Fase) -> void:
 		Fase.LIBERACION: _liberar()
 		Fase.HUIDA: _huir()
 		Fase.RECUPERACION: _recuperar_camara()
+		Fase.DIALOGO: _mostrar_dialogo_en_el_suelo()
 		Fase.TERMINADA: _devolver_control()
+		Fase.DERROTA: _mostrar_derrota()
 
 
 func _preparar_ataque() -> void:
@@ -99,6 +170,7 @@ func _preparar_ataque() -> void:
 		_reproducir(chuzalongo, &"acecho")
 	var anticipacion := create_tween().set_trans(Tween.TRANS_SINE)
 	anticipacion.tween_interval(0.38)
+	anticipacion.tween_callback(sonido_acecho.play)
 	anticipacion.tween_property(chuzalongo, "scale", Vector2(1.12, 0.86), 0.34)
 	anticipacion.parallel().tween_property(chuzalongo, "global_position", chuzalongo.global_position - Vector2(direccion_ataque * 5.0, 4.0), 0.34)
 	anticipacion.tween_interval(0.08)
@@ -116,6 +188,7 @@ func _atacar() -> void:
 	salto.tween_method(_dibujar_salto.bind(salida, pose_especifica), 0.0, 1.0, 0.37)
 	await salto.finished
 	centro_cercano = camara.global_position
+	sonido_agarre.play()
 	_golpe(0.19)
 	_cambiar_fase(Fase.FORCEJEO)
 
@@ -127,7 +200,7 @@ func _dibujar_salto(avance: float, salida: Vector2, pose_especifica: bool) -> vo
 	chuzalongo.scale = Vector2(1.12, 0.86).lerp(Vector2.ONE, avance)
 	chuzalongo.self_modulate = SOMBRA_CUEVA.lerp(Color.WHITE, smoothstep(0.08, 0.65, avance))
 	var centro := (chuzalongo.global_position + jugador.global_position) * 0.5
-	camara.global_position = centro_inicial.global_position.lerp(centro + Vector2(0.0, -2.0), minf(avance * 2.5, 1.0))
+	camara.global_position = centro_ataque.lerp(centro + Vector2(0.0, -2.0), minf(avance * 2.5, 1.0))
 	var separacion := (chuzalongo.global_position - jugador.global_position).abs() + Vector2(56.0, 55.0)
 	var vista := get_viewport_rect().size / separacion
 	var acercamiento := minf(zoom_inicial.x * 1.65, minf(vista.x, vista.y))
@@ -135,6 +208,7 @@ func _dibujar_salto(avance: float, salida: Vector2, pose_especifica: bool) -> vo
 
 
 func _iniciar_forcejeo() -> void:
+	escenario.iniciar_forcejeo()
 	pose_forcejeo_protagonista = _reproducir(pose_jugador, &"forcejeo")
 	sprite_jugador.pause()
 	if pose_forcejeo_protagonista:
@@ -145,9 +219,7 @@ func _iniciar_forcejeo() -> void:
 	if not pose_forcejeo_chuzalongo:
 		_reproducir(chuzalongo, &"acecho")
 	chuzalongo.pause()
-	if SECUENCIA.is_empty():
-		_cambiar_fase(Fase.LIBERACION)
-		return
+	sonido_tension.play()
 	interfaz.show()
 	_actualizar_qte()
 
@@ -185,11 +257,19 @@ func _input(evento: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not pulsacion.pressed or pulsacion.echo:
 		return
-	if flecha != SECUENCIA[paso]:
+	if flecha != secuencia[paso]:
+		sonido_fallo.play()
+		paso = maxi(0, paso - 1)
+		errores += 1
+		_actualizar_qte()
+		if errores >= MAX_ERRORES:
+			_cambiar_fase(Fase.DERROTA)
+			return
 		_reaccion_qte(false)
 		return
+	sonido_acierto.play()
 	paso += 1
-	if paso == SECUENCIA.size():
+	if paso == secuencia.size():
 		_cambiar_fase(Fase.LIBERACION)
 		return
 	_actualizar_qte()
@@ -197,12 +277,22 @@ func _input(evento: InputEvent) -> void:
 
 
 func _actualizar_qte() -> void:
-	var siguiente := SECUENCIA[paso]
+	var siguiente := secuencia[paso]
 	tecla.text = "%s  %s" % [FLECHAS[siguiente], DIRECCIONES[siguiente]]
-	progreso.text = "%d / %d" % [paso, SECUENCIA.size()]
+	progreso.text = "%d/%d  |  Fallos %d/%d" % [paso, secuencia.size(), errores, MAX_ERRORES]
 	for i in barras.get_child_count():
 		var segmento := barras.get_child(i) as ColorRect
 		segmento.color = COLOR_ACIERTO if i < paso else (COLOR_TECLA if i == paso else Color("4f4a3b"))
+
+
+func _mostrar_derrota() -> void:
+	interfaz.hide()
+	pantalla_derrota.show()
+	boton_reintentar.grab_focus()
+
+
+func _reintentar() -> void:
+	TransicionEscenas.recargar()
 
 
 func _reaccion_qte(acierto: bool) -> void:
@@ -244,6 +334,7 @@ func _liberar() -> void:
 	rebote.tween_property(camara, "global_position", centro_cercano, 0.13)
 	_golpe(0.13)
 	await retroceso.finished
+	sonido_caida.play()
 	await get_tree().create_timer(0.20).timeout
 	var incorporacion := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	incorporacion.tween_property(chuzalongo, "rotation", 0.0, 0.24)
@@ -252,8 +343,14 @@ func _liberar() -> void:
 	pose_jugador.hide()
 	pose_jugador.stop()
 	sprite_jugador.rotation = 0.0
-	sprite_jugador.show()
-	sprite_jugador.play(&"idle_izquierda" if direccion_ataque > 0.0 else &"idle_derecha")
+	if escenario.primer_forcejeo and _reproducir(protagonista_en_el_suelo, &"en_el_suelo"):
+		protagonista_en_el_suelo.global_position = jugador.global_position
+		protagonista_en_el_suelo.flip_h = pose_jugador.flip_h
+		protagonista_en_el_suelo.show()
+		sprite_jugador.hide()
+	else:
+		sprite_jugador.show()
+		sprite_jugador.play(&"idle_izquierda" if direccion_ataque > 0.0 else &"idle_derecha")
 	_cambiar_fase(Fase.HUIDA)
 
 
@@ -277,8 +374,9 @@ func _huir() -> void:
 			if textura:
 				espacio_sprite = maxf(espacio_sprite, textura.get_height() * 0.5 + absf(chuzalongo.offset.y))
 	var salida := chuzalongo.global_position
-	var destino := Vector2(inicio_chuzalongo.global_position.x, minf(inicio_chuzalongo.global_position.y, limite_superior - espacio_sprite))
+	var destino := Vector2(posicion_inicial_ataque.x, minf(posicion_inicial_ataque.y, limite_superior - espacio_sprite))
 	var carrera := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	sonido_huida.play()
 	carrera.tween_method(_dibujar_huida.bind(salida, destino), 0.0, 1.0, 0.63)
 	await carrera.finished
 	chuzalongo.hide()
@@ -292,13 +390,21 @@ func _dibujar_huida(avance: float, salida: Vector2, destino: Vector2) -> void:
 
 
 func _recuperar_camara() -> void:
-	niebla.show()
 	var recuperacion := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	recuperacion.tween_property(camara, "zoom", zoom_inicial, 1.65)
 	recuperacion.tween_property(camara, "global_position", _centro_del_jugador(), 1.65)
-	recuperacion.tween_property(niebla.material, "shader_parameter/avance", 1.0, 1.95)
 	await recuperacion.finished
 	camara.zoom = zoom_inicial
+	_cambiar_fase(Fase.DIALOGO if escenario.primer_forcejeo else Fase.TERMINADA)
+
+
+func _mostrar_dialogo_en_el_suelo() -> void:
+	if panel_dialogo.mostrar_dialogo(dialogo_en_el_suelo, [], "Antonio"):
+		await panel_dialogo.dialogo_terminado
+	protagonista_en_el_suelo.hide()
+	protagonista_en_el_suelo.stop()
+	sprite_jugador.show()
+	sprite_jugador.play(&"idle_izquierda" if direccion_ataque > 0.0 else &"idle_derecha")
 	_cambiar_fase(Fase.TERMINADA)
 
 

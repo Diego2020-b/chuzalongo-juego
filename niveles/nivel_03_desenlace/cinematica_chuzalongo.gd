@@ -17,19 +17,20 @@ const SONIDOS_PASO: Array[AudioStream] = [
 	preload("res://niveles/nivel_03_desenlace/sonido/paso_3.wav"),
 ]
 const DIALOGOS := [
-	[4.55, 2.40, "¿Hermano...?"],
-	[8.00, 2.75, "Sé que estuviste por aquí..."],
-	[11.30, 2.80, "Espera... ¿son tus huellas?"],
-	[16.10, 2.70, "¿Hermano, eres tú?"],
-	[20.05, 2.65, "¡Espera! ¡No te alejes!"],
+	[4.55, 2.40, "¿Adrián...?"],
+	[8.00, 2.75, "¡Sé que estás ahí! ¿Por qué no me respondes?"],
+	[11.30, 2.80, "¿Estas... son tus huellas? ¿Por qué te quitaste los zapatos?"],
+	[16.10, 2.70, "¿Ñaño, eres tú?"],
+	[20.05, 2.65, "¡Respóndeme!"],
 	[24.35, 2.40, "¿Estás ahí?"],
-	[27.30, 2.55, "Hermano... soy yo."],
-	[30.12, 2.08, "...¿Hermano?"],
+	[27.30, 2.55, "Ñaño... soy yo."],
+	[30.12, 2.08, "...¿Adrián?"],
 ]
 const PISTAS_AUDIO := [
 	[1.80, &"Rafaga"], [5.55, &"Respiracion"], [7.90, &"Rafaga"], [13.06, &"Respiracion"],
 	[15.06, &"Grava"], [19.94, &"Grava"], [22.12, &"Respiracion"],
-	[29.53, &"Goteo"], [31.96, &"Revelacion"], [33.60, &"Embestida"], [SUSTO, &"ImpactoFinal"],
+	[29.53, &"Goteo"], [31.96, &"Revelacion"], [33.60, &"Embestida"],
+	[SUSTO - 0.20, &"Grito", 1.75], [SUSTO, &"ImpactoFinal"],
 ]
 
 var encuadre := Vector3(810.0, 310.0, 0.65)
@@ -173,7 +174,7 @@ func preparar_secuencia() -> void:
 	var pista_audio := _pista_eventos(animacion)
 	for pista in PISTAS_AUDIO:
 		animacion.track_insert_key(pista_audio, pista[0], {
-			"method": &"_sonido", "args": [pista[1]],
+			"method": &"_sonido", "args": pista.slice(1),
 		})
 	animacion.track_insert_key(pista_audio, 24.15, {"method": &"_silenciar_exterior", "args": []})
 	animacion.track_insert_key(pista_audio, 29.48, {"method": &"_reanudar_viento", "args": []})
@@ -212,10 +213,10 @@ func _pisada(indice: int, tiempo: float) -> void:
 	reproductor.play()
 
 
-func _sonido(nombre: StringName) -> void:
-	var reproductor: AudioStreamPlayer = audio.get_node(NodePath(nombre))
-	if reproductor.stream != null:
-		reproductor.play()
+func _sonido(nombre: StringName, desde: float = 0.0) -> void:
+	var reproductor := audio.get_node_or_null(NodePath(nombre)) as AudioStreamPlayer
+	if reproductor != null and reproductor.stream != null:
+		reproductor.play(desde)
 
 
 func _silenciar_exterior() -> void:
@@ -287,9 +288,15 @@ func cerrar() -> void:
 	for reproductor: AudioStreamPlayer in audio.get_children():
 		reproductor.stop()
 	particulas.emitting = false
-	$Cuadro.hide()
-	$Cuadro/Pantalla/Composicion.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	negro.color = Color.BLACK
-	var cola := create_tween()
+	var cola := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	cola.tween_property(negro, "color:a", 1.0, TransicionEscenas.DURACION)
+	cola.tween_callback($Cuadro.hide)
 	cola.tween_interval(NEGRO_FINAL)
-	cola.tween_callback(func() -> void: finalizada.emit())
+	cola.tween_callback(_finalizar)
+
+
+func _finalizar() -> void:
+	var arbol := get_tree()
+	finalizada.emit()
+	if arbol.current_scene == self:
+		TransicionEscenas.cambiar("res://niveles/nivel_03_desenlace/ForcejeoChuzalongo.tscn")

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c5c1ijwnuofxc"]
+
+[ext_resource type="PackedScene" uid="uid://cgoh8e03l2n7y" path="res://flujo/EscenaNarrativa.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://ske7kkqolnkr" path="res://flujo/pagina_narrativa.gd" id="2_pagina"]
+[ext_resource type="Texture2D" uid="uid://c3fjfpxnc2uks" path="res://flujo/escena_final/final1.jpeg" id="3_n5672"]
+[ext_resource type="Texture2D" uid="uid://dj7sutjoygq1o" path="res://flujo/escena_final/final2.jpg" id="4_f8onp"]
+[ext_resource type="Texture2D" uid="uid://bkeadjp5whspu" path="res://flujo/escena_final/final3.jpg" id="5_6qvij"]
+[ext_resource type="Texture2D" uid="uid://45aip4jmgagg" path="res://flujo/escena_final/final4.jpeg" id="6_u74b1"]
+[ext_resource type="Texture2D" uid="uid://4bafacc6hx1x" path="res://flujo/escena_final/final 5.jpeg" id="7_3yflg"]
+[ext_resource type="Texture2D" uid="uid://c1o5jor1eti3c" path="res://flujo/escena_final/final6.jpeg" id="8_f8onp"]
+[ext_resource type="Texture2D" uid="uid://bfhpoenyqsosk" path="res://flujo/escena_final/final7.png" id="9_bhgso"]
+[ext_resource type="Texture2D" uid="uid://dk1anps70orhx" path="res://flujo/escena_final/final8.png" id="10_ejiu8"]
+[ext_resource type="AudioStream" uid="uid://silt1l7ccb7m" path="res://flujo/escena_final/Musica-Tenso-v2.wav" id="11_f8onp"]
+[ext_resource type="AudioStream" uid="uid://doh417ta4s4ww" path="res://flujo/escena_final/Caminata - hierba v2.mp3" id="12_3yflg"]
+[ext_resource type="AudioStream" uid="uid://gcdc65ve6whw" path="res://niveles/nivel_03_desenlace/sonido/respiracion v1.wav" id="13_fwkpb"]
+[ext_resource type="AudioStream" uid="uid://d0alpvffg4gnx" path="res://niveles/nivel_03_desenlace/sonido/grava v1.wav" id="14_bhgso"]
+[ext_resource type="AudioStream" uid="uid://dcrljkn8hc467" path="res://niveles/nivel_03_desenlace/sonido/ruido_estatico_tension.wav" id="15_fwkpb"]
+[ext_resource type="Script" uid="uid://b0nll8ljerag8" path="res://flujo/escena_final/cierre_escena_final.gd" id="16_cierre"]
+[ext_resource type="AudioStream" uid="uid://caun3tpqaarqs" path="res://niveles/nivel_03_desenlace/forcejeo/caida.wav" id="17_impacto"]
+
+[sub_resource type="Resource" id="Resource_pagina_1"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("3_n5672")
+hablante = "Antonio"
+texto = "¿Qué era ese monstruo? No he encontrado a Adrián. ¿Qué le diré a mi mamá?"
+
+[sub_resource type="Resource" id="Resource_pagina_2"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("4_f8onp")
+hablante = "Antonio"
+texto = "¡Mamá, perdóname! Lo he buscado por todas partes pero no pude encontrarlo. En el páramo había algo... Creo que Adrián..."
+
+[sub_resource type="Resource" id="Resource_tcueb"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("5_6qvij")
+hablante = "Mamá de Antonio"
+texto = "¿De qué estás hablando, hijo? ¡Ja, ja! Tu ñaño llegó hace un rato. Estaba por ahí, jugando en la calle. ¡Nos tenías preocupados! Mírate, estás pálido. ¿Qué te pasó?"
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[sub_resource type="Resource" id="Resource_bc78u"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("6_u74b1")
+hablante = "Antonio"
+texto = "¡Adrián! ¿En qué momento llegaste? Debo contarte lo que me pasó en el páramo."
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[sub_resource type="Resource" id="Resource_incs8"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("7_3yflg")
+hablante = "Antonio"
+texto = "¡Me alegra que estés bien! ¿Por qué saliste sin avisar?"
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[sub_resource type="Resource" id="Resource_bjpt5"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("8_f8onp")
+hablante = "Antonio"
+texto = "Espera... ¿por qué tienes los pies...?"
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[sub_resource type="Resource" id="Resource_5tcd3"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("9_bhgso")
+hablante = "Antonio"
+texto = "No, no puede ser... Tú no eres..."
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[sub_resource type="Resource" id="Resource_ijhmb"]
+script = ExtResource("2_pagina")
+imagen = ExtResource("10_ejiu8")
+texto = "¿Me extrañaste?"
+metadata/_custom_type_script = "uid://ske7kkqolnkr"
+
+[node name="EscenaFinal" unique_id=1895340916 instance=ExtResource("1_base")]
+script = ExtResource("16_cierre")
+paginas = Array[ExtResource("2_pagina")]([SubResource("Resource_pagina_1"), SubResource("Resource_pagina_2"), SubResource("Resource_tcueb"), SubResource("Resource_bc78u"), SubResource("Resource_incs8"), SubResource("Resource_bjpt5"), SubResource("Resource_5tcd3"), SubResource("Resource_ijhmb")])
+escena_siguiente = "res://flujo/creditos/Creditos.tscn"
+musica_fondo = ExtResource("11_f8onp")
+
+[node name="MusicaFondo" parent="." index="2"]
+volume_db = -10.0
+
+[node name="Imagen1" type="AudioStreamPlayer" parent="EfectosImagen" index="0" unique_id=205949293]
+stream = ExtResource("12_3yflg")
+
+[node name="Imagen2" type="AudioStreamPlayer" parent="EfectosImagen" index="1" unique_id=1470310654]
+stream = ExtResource("13_fwkpb")
+
+[node name="Imagen3" type="AudioStreamPlayer" parent="EfectosImagen" index="2" unique_id=1907501926]
+
+[node name="Imagen4" type="AudioStreamPlayer" parent="EfectosImagen" index="3" unique_id=2126286407]
+stream = ExtResource("14_bhgso")
+
+[node name="Imagen5" type="AudioStreamPlayer" parent="EfectosImagen" index="4" unique_id=453353061]
+stream = ExtResource("15_fwkpb")
+
+[node name="Imagen6" type="AudioStreamPlayer" parent="EfectosImagen" index="5" unique_id=776381923]
+stream = ExtResource("15_fwkpb")
+
+[node name="Imagen7" type="AudioStreamPlayer" parent="EfectosImagen" index="6" unique_id=503588857]
+stream = ExtResource("15_fwkpb")
+
+[node name="Imagen8" type="AudioStreamPlayer" parent="EfectosImagen" index="7" unique_id=1683945411]
+stream = ExtResource("15_fwkpb")
+
+[node name="CorteNegro" type="ColorRect" parent="." index="4" unique_id=487938078]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImpactoFinal" type="AudioStreamPlayer" parent="." index="5" unique_id=289361518]
+stream = ExtResource("17_impacto")

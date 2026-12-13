@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://niveles/nivel_03_desenlace/bruma.gdshaderinc"
+
 uniform sampler2D paramo : source_color, filter_nearest, repeat_disable;
 uniform sampler2D atlas_chuzalongo : source_color, filter_nearest, repeat_disable;
 uniform vec4 modulate_chuzalongo : source_color = vec4(0.81, 0.84, 0.90, 1.0);
@@ -29,14 +31,6 @@ float azar(vec2 celda) {
 	valor *= 2246822519u;
 	valor ^= valor >> 13u;
 	return float(valor & 65535u) / 65535.0;
-}
-
-float ruido(vec2 p) {
-	vec2 celda = floor(p);
-	vec2 mezcla = fract(p);
-	mezcla = mezcla * mezcla * (3.0 - 2.0 * mezcla);
-	return mix(mix(azar(celda), azar(celda + vec2(1.0, 0.0)), mezcla.x),
-		mix(azar(celda + vec2(0.0, 1.0)), azar(celda + vec2(1.0)), mezcla.x), mezcla.y);
 }
 
 vec4 retrato(vec2 punto) {
@@ -97,11 +91,8 @@ void fragment() {
 		fondo = mix(fondo, personaje.rgb, personaje.a);
 	}
 
-	vec2 bruma_uv = floor(pixel / 2.0) * 2.0 / CUADRO;
-	float bruma = ruido(bruma_uv * vec2(5.0, 12.0) + vec2(-tiempo * 0.19, tiempo * 0.05));
-	bruma = bruma * 0.74 + ruido(bruma_uv * vec2(12.0, 25.0) + vec2(-tiempo * 0.31, 8.9)) * 0.26;
-	float velo = smoothstep(0.35, 0.82, bruma) * niebla * (0.5 + 0.5 * sin(bruma_uv.y * 2.8 + 0.3));
-	fondo = mix(fondo, vec3(0.36, 0.40, 0.46) * (0.6 + 0.4 * exposicion), velo);
+	vec4 bruma = bruma_radial(UV, CUADRO, tiempo, clamp(niebla * 3.0, 0.0, 1.0), niebla * 3.8);
+	fondo = mix(fondo, bruma.rgb * (0.6 + 0.4 * exposicion), bruma.a);
 	float periferia = smoothstep(0.21, 1.55, dot(vista * vec2(0.86, 1.0), vista * vec2(0.86, 1.0)));
 	fondo *= 1.0 - periferia * (0.36 + 0.34 * (1.0 - exposicion));
 	fondo += (azar(pixel + floor(tiempo * 9.0)) - 0.5) * (0.006 + distorsion * 0.017) * (0.35 + luminancia);

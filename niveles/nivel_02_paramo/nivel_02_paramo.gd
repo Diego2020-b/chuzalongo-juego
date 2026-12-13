@@ -44,6 +44,7 @@ var escena_huella: PackedScene = preload("res://componentes/huellas/HuellaIndivi
 @onready var punto_en_agua: Marker2D = $"limites naturales/LAGO/PuntoEnAgua"
 @onready var punto_orilla: Marker2D = $"limites naturales/LAGO/PuntoOrilla"
 @onready var chapuzon: AudioStreamPlayer = $"limites naturales/LAGO/Chapuzon"
+@onready var grito: AudioStreamPlayer = $"limites naturales/LAGO/Grito"
 @onready var niebla_lago: ColorRect = $Interfaz/NieblaLago
 @onready var panel_rescate: PanelContainer = $Interfaz/PanelRescateLago
 @onready var texto_etapa: Label = $Interfaz/PanelRescateLago/Contenido/Etapa
@@ -52,7 +53,7 @@ var escena_huella: PackedScene = preload("res://componentes/huellas/HuellaIndivi
 
 var _conservar_animacion_al_iniciar_dialogo := false
 
-@export_file("*.tscn") var ruta_escena_final: String = "res://flujo/separadores/nivel_02/EscenaFinal.tscn"
+@export_file("*.tscn") var ruta_escena_final: String = "res://flujo/separadores/nivel_03/SeparadorNivel3.tscn"
 @export_range(1.0, 1000.0, 1.0, "or_greater") var velocidad_acercamiento: float = 90.0
 
 @onready var area_escondite: Area2D = $ZonaFinal/AreaEscondite
@@ -170,10 +171,11 @@ func _al_entrar_zona(cuerpo, punto_aparicion, punto_destino):
 	generar_huellas(inicio, destino)
 
 	panel_dialogo.mostrar_dialogo([
-		"¿Qué fue eso...?",
-		"¿Huellas?",
-		"Vi algo que se movió hacia la izquierda",
-		"Pero..., estas huellas apuntan hacia la derecha..."
+		"¡¿Qué fue eso?!",
+		"¿Más huellas?",
+		"Vi algo que se movió hacia la izquierda. Estoy seguro",
+		"Pero..., estas huellas apuntan hacia la derecha...",
+		"¿Qué está pasando aquí?"
 	])
 
 	# Esperamos a que el jugador termine todos los cuadros de texto.
@@ -204,8 +206,9 @@ func _al_entrar_lago(cuerpo: Node2D) -> void:
 		
 	# La niebla cubre la pantalla
 	await _transicionar_niebla(1.0)
-
-	if chapuzon.stream != null:
+	
+	if chapuzon.stream != null and grito.stream != null:
+		grito.play()
 		chapuzon.play()
 
 	jugador.global_position = punto_en_agua.global_position
@@ -300,8 +303,9 @@ func _finalizar_rescate_lago() -> void:
 	_reproducir_agotamiento()
 	await get_tree().create_timer(0.45).timeout
 	_mostrar_dialogo_con_animacion([
-		"El agua estaba helada. Por un instante pensé que no volvería a tocar tierra.",
-		"Ya estoy en la orilla. Tengo que recuperar el aliento antes de seguir."
+		"¡¿Pero qué pasó?!",
+		"Sentí que alguien me lanzó al lago, pero no vi a nadie",
+		"No pudo ser mi hermano... Tenía demasiada fuerza"
 	])
 	await panel_dialogo.dialogo_terminado
 
@@ -430,14 +434,15 @@ func _al_llegar_escondite(cuerpo: Node) -> void:
 	camara_encuentro.make_current()
 	_mostrar_dialogo_con_animacion([
 		"...",
-		"Ese poncho...",
-		"Es el de mi hermano.",
-		"¿Qué está pasando aquí...?"
+		"Ese poncho... se parece al de mi hermano.",
+		"¡Adrian! ¿Eres tú? ¡Ven acá!",
+		"...",
+		"¿Adrian?"
 	])
 	await panel_dialogo.dialogo_terminado
 
 	await get_tree().create_timer(0.6).timeout
-	get_tree().change_scene_to_file(ruta_escena_final)
+	TransicionEscenas.cambiar(ruta_escena_final)
 
 
 func _direccion_sprite(direccion: Vector2) -> String:

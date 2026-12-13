@@ -1,3 +1,118 @@
 [gd_scene format=3 uid="uid://y71ionpedafg"]
 
-[node name="Node2D" type="Node2D" unique_id=244886359]
+[ext_resource type="Script" uid="uid://d38k3ukwd0dra" path="res://flujo/menu_principal/menu_principal.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://ca0k50adtj3er" path="res://flujo/menu_principal/MenuPrincipalFondo.png" id="2_mq17l"]
+[ext_resource type="AudioStream" uid="uid://dh6pr4mx6wod6" path="res://flujo/menu_principal/juy.ogg" id="3_f8o7e"]
+
+[sub_resource type="FontVariation" id="FontVariation_omxy5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lovuq"]
+font = SubResource("FontVariation_omxy5")
+font_size = 80
+
+[node name="MenuPrincipal" type="Control" unique_id=244886359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="MenuPrincipalFondo" type="TextureRect" parent="." unique_id=2066910564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_mq17l")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1787531842]
+modulate = Color(1, 1, 1, 0.28235295)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.03, 0.029, 1)
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=1442485585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Centro" unique_id=2012685088]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Centro/Menu" unique_id=2087294504]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.77, 0.5, 1)
+theme_override_font_sizes/font_size = 44
+text = "El Chuzalongo"
+label_settings = SubResource("LabelSettings_lovuq")
+horizontal_alignment = 1
+
+[node name="Jugar" type="Button" parent="Centro/Menu" unique_id=949004890]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Jugar"
+
+[node name="Opciones" type="Button" parent="Centro/Menu" unique_id=920439041]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Opciones"
+
+[node name="Creditos" type="Button" parent="Centro/Menu" unique_id=678128497]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Créditos"
+
+[node name="Opciones" type="VBoxContainer" parent="Centro" unique_id=48924856]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Opciones" unique_id=1502932205]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.77, 0.5, 1)
+theme_override_font_sizes/font_size = 30
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="EtiquetaVolumen" type="Label" parent="Centro/Opciones" unique_id=718312201]
+layout_mode = 2
+text = "Volumen general"
+
+[node name="Volumen" type="HSlider" parent="Centro/Opciones" unique_id=1308678489]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+value = 100.0
+
+[node name="Volver" type="Button" parent="Centro/Opciones" unique_id=1371587692]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Volver"
+
+[node name="MusicaFondo" type="AudioStreamPlayer" parent="." unique_id=1890777335]
+stream = ExtResource("3_f8o7e")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="pressed" from="Centro/Menu/Jugar" to="." method="_jugar"]
+[connection signal="pressed" from="Centro/Menu/Opciones" to="." method="_abrir_opciones"]
+[connection signal="pressed" from="Centro/Menu/Creditos" to="." method="_abrir_creditos"]
+[connection signal="value_changed" from="Centro/Opciones/Volumen" to="." method="_ajustar_volumen"]
+[connection signal="pressed" from="Centro/Opciones/Volver" to="." method="_cerrar_opciones"]
+[connection signal="finished" from="MusicaFondo" to="MusicaFondo" method="play"]

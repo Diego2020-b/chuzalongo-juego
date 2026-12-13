@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bw7xu113tlumo"]
+
+[ext_resource type="PackedScene" path="res://flujo/separadores/Separador.tscn" id="1_base"]
+
+[node name="SeparadorNivel1" unique_id=1011478731 instance=ExtResource("1_base")]
+subtitulo = "La comunidad"
+escena_siguiente = "res://niveles/nivel_01_comunidad/nivel_01_comunidad.tscn"
+
+[node name="Titulo" parent="Centro/Contenido" index="0"]
+text = "Capítulo I"
+
+[node name="Subtitulo" parent="Centro/Contenido" index="2"]
+text = "La comunidad"

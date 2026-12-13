@@ -1,26 +1,46 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://spb08ebso51"]
 
-[ext_resource type="Script" path="res://niveles/nivel_03_desenlace/cinematica_chuzalongo.gd" id="1_guion"]
-[ext_resource type="Shader" path="res://niveles/nivel_03_desenlace/vision_paramo.gdshader" id="2_vision"]
-[ext_resource type="Texture2D" path="res://niveles/nivel_03_desenlace/intro/image_d719857d.jpg" id="3_paramo"]
-[ext_resource type="Texture2D" path="res://niveles/nivel_03_desenlace/intro/anim_chuzalongo_screamer.png" id="4_figura"]
-[ext_resource type="AudioStream" path="res://niveles/nivel_03_desenlace/sonido/viento.wav" id="5_viento"]
+[ext_resource type="Script" uid="uid://b1k2b815sot06" path="res://niveles/nivel_03_desenlace/cinematica_chuzalongo.gd" id="1_guion"]
+[ext_resource type="Shader" uid="uid://dc6dx63ij3ojt" path="res://niveles/nivel_03_desenlace/vision_paramo.gdshader" id="2_vision"]
+[ext_resource type="Texture2D" uid="uid://dk50oglvxhbam" path="res://niveles/nivel_03_desenlace/intro/image_d719857d.jpg" id="3_paramo"]
+[ext_resource type="Texture2D" uid="uid://3h0p5ecm0wvi" path="res://niveles/nivel_03_desenlace/intro/anim_chuzalongo_screamer.png" id="4_figura"]
+[ext_resource type="AudioStream" uid="uid://b4c0s7khh2nwm" path="res://niveles/nivel_03_desenlace/sonido/viento.wav" id="5_viento"]
+[ext_resource type="AudioStream" uid="uid://drygjxefdlqle" path="res://niveles/nivel_02_paramo/audio/Grito - Hombre.wav" id="6_6kl7p"]
+[ext_resource type="AudioStream" uid="uid://cf2rdrbwg6asy" path="res://niveles/nivel_03_desenlace/sonido/rafaga v1.wav" id="6_ywgcs"]
+[ext_resource type="AudioStream" uid="uid://gcdc65ve6whw" path="res://niveles/nivel_03_desenlace/sonido/respiracion v1.wav" id="7_2k106"]
+[ext_resource type="AudioStream" uid="uid://brch0yx2n7l00" path="res://niveles/nivel_03_desenlace/sonido/revelacion v1.wav" id="8_6x80r"]
+[ext_resource type="AudioStream" uid="uid://d0alpvffg4gnx" path="res://niveles/nivel_03_desenlace/sonido/grava v1.wav" id="8_di81g"]
+[ext_resource type="AudioStream" uid="uid://o3gwu3jy7m62" path="res://niveles/nivel_03_desenlace/sonido/embestida v2.wav" id="9_di81g"]
+[ext_resource type="AudioStream" uid="uid://cow2q2xuavqcp" path="res://niveles/nivel_03_desenlace/sonido/goteo v1.wav" id="9_wn28c"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cuadro"]
+viewport_path = NodePath("Cuadro/Pantalla/Composicion")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vision"]
 resource_local_to_scene = true
 shader = ExtResource("2_vision")
 shader_parameter/paramo = ExtResource("3_paramo")
 shader_parameter/atlas_chuzalongo = ExtResource("4_figura")
-shader_parameter/modulate_chuzalongo = Color(0.81, 0.84, 0.90, 1)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_cuadro"]
-viewport_path = NodePath("Cuadro/Pantalla/Composicion")
+shader_parameter/modulate_chuzalongo = Color(0.81, 0.84, 0.9, 1)
+shader_parameter/centro = Vector2(810, 310)
+shader_parameter/zoom = 0.65
+shader_parameter/inclinacion = 0.0
+shader_parameter/tiempo = 0.0
+shader_parameter/exposicion = 0.9
+shader_parameter/niebla = 0.12
+shader_parameter/rastro = 0.0
+shader_parameter/figura = 0.0
+shader_parameter/fotograma = 0.0
+shader_parameter/tamano_figura = 164.0
+shader_parameter/desplazamiento_figura = Vector2(0, 0)
+shader_parameter/giro_figura = 0.0
+shader_parameter/distorsion = 0.0
 
 [sub_resource type="Gradient" id="Gradient_polvo"]
 offsets = PackedFloat32Array(0, 0.19, 0.62, 1)
 colors = PackedColorArray(0.58, 0.64, 0.7, 0, 0.58, 0.64, 0.7, 0.26, 0.52, 0.58, 0.64, 0.17, 0.52, 0.58, 0.64, 0)
 
-[node name="CinematicaChuzalongo" type="Control"]
+[node name="CinematicaChuzalongo" type="Control" unique_id=865216515]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +50,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_guion")
 
-[node name="Marco" type="ColorRect" parent="."]
+[node name="Marco" type="ColorRect" parent="." unique_id=822874830]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +60,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Cuadro" type="AspectRatioContainer" parent="."]
+[node name="Cuadro" type="AspectRatioContainer" parent="." unique_id=2060355187]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,21 +70,20 @@ grow_vertical = 2
 mouse_filter = 2
 ratio = 1.7777778
 
-[node name="Pantalla" type="TextureRect" parent="Cuadro"]
+[node name="Pantalla" type="TextureRect" parent="Cuadro" unique_id=1924808165]
 texture_filter = 1
 layout_mode = 2
 mouse_filter = 2
 texture = SubResource("ViewportTexture_cuadro")
 expand_mode = 1
 
-[node name="Composicion" type="SubViewport" parent="Cuadro/Pantalla"]
+[node name="Composicion" type="SubViewport" parent="Cuadro/Pantalla" unique_id=1926811420]
 disable_3d = true
 canvas_item_default_texture_filter = 0
-physics_object_picking = false
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Vision" type="ColorRect" parent="Cuadro/Pantalla/Composicion"]
+[node name="Vision" type="ColorRect" parent="Cuadro/Pantalla/Composicion" unique_id=2088105095]
 material = SubResource("ShaderMaterial_vision")
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,7 +92,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Particulas" type="CPUParticles2D" parent="Cuadro/Pantalla/Composicion"]
+[node name="Particulas" type="CPUParticles2D" parent="Cuadro/Pantalla/Composicion" unique_id=68037653]
 position = Vector2(195, 137)
 amount = 43
 lifetime = 8.0
@@ -90,13 +109,12 @@ scale_amount_min = 0.55
 scale_amount_max = 1.4
 color_ramp = SubResource("Gradient_polvo")
 
-[node name="Subtitulo" type="Label" parent="Cuadro/Pantalla/Composicion"]
+[node name="Subtitulo" type="Label" parent="Cuadro/Pantalla/Composicion" unique_id=990372722]
 modulate = Color(1, 1, 1, 0)
 offset_left = 20.0
 offset_top = 220.0
 offset_right = 460.0
 offset_bottom = 252.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.91, 0.85, 1)
 theme_override_colors/font_outline_color = Color(0.015, 0.02, 0.032, 1)
 theme_override_constants/outline_size = 4
@@ -104,7 +122,7 @@ theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Negro" type="ColorRect" parent="."]
+[node name="Negro" type="ColorRect" parent="." unique_id=783203922]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -114,37 +132,47 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Secuencia" type="AnimationPlayer" parent="."]
+[node name="Secuencia" type="AnimationPlayer" parent="." unique_id=152923401]
 process_priority = -1
 callback_mode_method = 1
 
-[node name="Sonidos" type="Node" parent="."]
+[node name="Sonidos" type="Node" parent="." unique_id=1780726891]
 
-[node name="Viento" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Viento" type="AudioStreamPlayer" parent="Sonidos" unique_id=1670396579]
 stream = ExtResource("5_viento")
 volume_db = -80.0
 
-[node name="PasoIzquierdo" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="PasoIzquierdo" type="AudioStreamPlayer" parent="Sonidos" unique_id=2094340160]
 
-[node name="PasoDerecho" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="PasoDerecho" type="AudioStreamPlayer" parent="Sonidos" unique_id=1173732778]
 
-[node name="Rafaga" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Rafaga" type="AudioStreamPlayer" parent="Sonidos" unique_id=348536166]
+stream = ExtResource("6_ywgcs")
 volume_db = -17.0
 
-[node name="Respiracion" type="AudioStreamPlayer" parent="Sonidos"]
-volume_db = -17.0
+[node name="Respiracion" type="AudioStreamPlayer" parent="Sonidos" unique_id=1836211445]
+stream = ExtResource("7_2k106")
+volume_db = -7.545
 
-[node name="Grava" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Grava" type="AudioStreamPlayer" parent="Sonidos" unique_id=149306017]
+stream = ExtResource("8_di81g")
 volume_db = -12.0
 
-[node name="Goteo" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Goteo" type="AudioStreamPlayer" parent="Sonidos" unique_id=2039730174]
+stream = ExtResource("9_wn28c")
 volume_db = -20.0
 
-[node name="Revelacion" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Revelacion" type="AudioStreamPlayer" parent="Sonidos" unique_id=1867333100]
+stream = ExtResource("8_6x80r")
 volume_db = -19.0
 
-[node name="Embestida" type="AudioStreamPlayer" parent="Sonidos"]
-volume_db = -11.0
+[node name="Embestida" type="AudioStreamPlayer" parent="Sonidos" unique_id=77807991]
+stream = ExtResource("9_di81g")
 
-[node name="ImpactoFinal" type="AudioStreamPlayer" parent="Sonidos"]
-volume_db = -6.0
+[node name="ImpactoFinal" type="AudioStreamPlayer" parent="Sonidos" unique_id=1257848033]
+volume_db = -10.0
+pitch_scale = 1.2
+
+[node name="Grito" type="AudioStreamPlayer" parent="Sonidos" unique_id=1797502740]
+stream = ExtResource("6_6kl7p")
+pitch_scale = 1.1

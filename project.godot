@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Chuzalongo_game"
-run/main_scene="uid://q5bupiulakib"
+run/main_scene="res://flujo/menu_principal/MenuPrincipal.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://general/icon.svg"
 
 [autoload]
 
 EstadoJuego="*uid://c6wy67vhik5da"
+TransicionEscenas="*res://flujo/transicion_escenas.gd"
 
 [display]
 

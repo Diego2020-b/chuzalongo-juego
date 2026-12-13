@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gcdc65ve6whw"
+path="res://.godot/imported/respiracion v1.wav-0fdf9811508ab688a4a3bd8cd916aca7.sample"
+
+[deps]
+
+source_file="res://niveles/nivel_03_desenlace/sonido/respiracion v1.wav"
+dest_files=["res://.godot/imported/respiracion v1.wav-0fdf9811508ab688a4a3bd8cd916aca7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

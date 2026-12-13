@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://co63esds7dd7d"]
+
+[ext_resource type="PackedScene" path="res://flujo/separadores/Separador.tscn" id="1_base"]
+
+[node name="SeparadorNivel2" unique_id=1212360071 instance=ExtResource("1_base")]
+numero = 2
+subtitulo = "El páramo"
+escena_siguiente = "res://niveles/nivel_02_paramo/nivel_02_paramo.tscn"
+
+[node name="Titulo" parent="Centro/Contenido" index="0"]
+text = "Capítulo II"
+
+[node name="Subtitulo" parent="Centro/Contenido" index="2"]
+text = "El páramo"
