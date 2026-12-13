@@ -26,13 +26,10 @@ A través de la exploración, los encuentros con los habitantes y situaciones de
 - Teclas de acción: [E], [X], [ESPACIO]
 
 ## Integrantes del proyecto
-
-| Integrante | Usuario de GitHub |
-|---|---|
-| [Diego Antonio Bayona Andrade] | [@usuario1](https://github.com/usuario1) |
-| [Nombre completo 2] | [@usuario2](https://github.com/usuario2) |
-| [Nombre completo 3] | [@usuario3](https://github.com/usuario3) |
-| [Nombre completo 4] | [@usuario4](https://github.com/usuario4) |
+BAYONA ANDRADE DIEGO ANTONIO | @Diego2020-b
+MEDINA ESTRELLA PAOLA MARIA | @paomedina4550
+CRUZ ERAZO ENNIE NATHALIA |
+AGUILAR RAMIREZ JORGE ELIAS |
 
 ## Créditos y herramientas
 
