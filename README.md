@@ -28,7 +28,7 @@ A través de la exploración, los encuentros con los habitantes y situaciones de
 ## Integrantes del proyecto
 BAYONA ANDRADE DIEGO ANTONIO | @Diego2020-b
 MEDINA ESTRELLA PAOLA MARIA | @paomedina4550
-CRUZ ERAZO ENNIE NATHALIA |
+CRUZ ERAZO ENNIE NATHALIA | @NxnnaS
 AGUILAR RAMIREZ JORGE ELIAS |
 
 ## Créditos y herramientas
